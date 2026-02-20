@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم الشمندورة</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body{font-family:'Cairo',sans-serif}
+.hero-bg{
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+  url('https://images.unsplash.com/photo-1550547660-d9450f859349');
+  background-size:cover;
+  background-position:center
+}
+.menu-card{transition:.4s}
+.menu-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 25px 50px -12px rgb(0 0 0 /.7)}
+.fade-in{animation:fade .6s ease-in-out}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+input{outline:none}
+</style>
+</head>
+
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+<!-- NAV -->
+<nav class="bg-black fixed w-full z-50 border-b border-amber-800">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <!-- شعار المطعم -->
+      <img src="logo.png.png" alt="شعار المطعم" class="w-12 h-12 object-contain rounded-full border border-amber-400">
+      <i class="fa-solid fa-bowl-rice text-3xl text-amber-400"></i>
+      <span class="text-2xl font-black">مطعم الشمندورة</span>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button onclick="toggleCart()" class="relative bg-amber-600 px-4 py-2 rounded-xl">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
+
+      <a href="https://wa.me/201011439841" target="_blank"
+      class="bg-green-600 px-5 py-2 rounded-xl flex items-center gap-2">
+        <i class="fa-brands fa-whatsapp"></i> اطلب الآن
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg h-screen flex items-center text-center pt-24">
+  <div class="max-w-4xl mx-auto px-6 fade-in">
+    <h1 class="text-5xl md:text-6xl font-black mb-6">
+      أحلى كشري وطواجن في <span class="text-amber-400">أبودياب غرب</span>
+    </h1>
+    <p class="text-xl text-amber-200 mb-10">
+      كشري • كبدة • شاورما • بانية • كفتة • طواجن • بشاميل
+    </p>
+    <a href="#menu" class="bg-amber-500 text-black px-10 py-4 rounded-2xl font-bold text-lg hover:scale-105 transition">
+      استعرض المنيو
+    </a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-24 bg-black">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center mb-16">المنيو</h2>
+    <div id="menu-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="py-20 bg-zinc-900">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-bold mb-6">تواصل معنا</h2>
+    <p class="mb-4 text-lg">العنوان: قنا - دشنا - أبو دياب غرب أمام سنترال أبودياب غرب</p>
+    <p class="mb-4 text-lg">01011439841 - 01145695220</p>
+    <a href="https://wa.me/201011439841" target="_blank"
+    class="bg-green-600 px-8 py-3 rounded-xl inline-block mt-4">
+      اطلب عبر واتساب
+    </a>
+  </div>
+</section>
+
+<footer class="bg-black py-10 text-center border-t border-zinc-800">
+© 2026 مطعم الشمندورة - جميع الحقوق محفوظة
+</footer>
+
+<!-- CART MODAL -->
+<div id="cart-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center">
+  <div class="bg-zinc-900 p-6 rounded-2xl w-full max-w-md fade-in">
+    <h3 class="text-2xl font-bold mb-6">سلة الطلبات</h3>
+
+    <div id="cart-items" class="mb-6 max-h-60 overflow-auto"></div>
+
+    <div class="flex justify-between font-bold text-xl mb-6">
+      <span>الإجمالي</span>
+      <span id="cart-total">0 ج</span>
+    </div>
+
+    <!-- CUSTOMER DATA -->
+    <div class="space-y-3 mb-4">
+      <input id="cust-name" type="text" placeholder="الاسم الثلاثي"
+      class="w-full p-3 rounded-xl bg-zinc-800 border border-zinc-700">
+      <input id="cust-phone" type="tel" placeholder="رقم الهاتف"
+      class="w-full p-3 rounded-xl bg-zinc-800 border border-zinc-700">
+      <input id="cust-address" type="text" placeholder="العنوان بالتفصيل"
+      class="w-full p-3 rounded-xl bg-zinc-800 border border-zinc-700">
+    </div>
+
+    <button onclick="checkout()" class="w-full bg-green-600 py-3 rounded-xl hover:scale-105 transition">
+      إتمام الطلب عبر واتساب
+    </button>
+
+  </div>
+</div>
+
+<script>
+// ================= MENU DATA =================
+const menuItems = [
+  { id:1,name:"كشري صغير",price:15},
+  { id:2,name:"كشري وسط",price:20},
+  { id:3,name:"كشري كبير",price:25},
+  { id:4,name:"كشري جامبو",price:30},
+  { id:5,name:"كبدة ساندوتش",price:10},
+  { id:6,name:"كبدة فينو",price:15},
+  { id:7,name:"فينو شاورما فراخ",price:25},
+  { id:8,name:"بانية",price:10},
+  { id:9,name:"كفتة",price:10},
+  { id:10,name:"طاجن فراخ",price:35},
+  { id:11,name:"طاجن لحمة",price:35},
+  { id:12,name:"طاجن كبدة",price:30},
+  { id:13,name:"مكرونة بشاميل",price:45}
+];
+
+let cart=[];
+
+// ================= RENDER MENU =================
+function renderMenu(){
+  const grid=document.getElementById("menu-grid");
+  grid.innerHTML="";
+  menuItems.forEach(item=>{
+    grid.innerHTML+=`
+    <div class="menu-card bg-zinc-900 rounded-2xl overflow-hidden fade-in p-6">
+      <div class="font-bold text-xl mb-2">${item.name}</div>
+      <div class="text-amber-400 text-2xl font-black mb-4">${item.price} ج</div>
+      <button onclick='addToCart(${JSON.stringify(item)})'
+      class="w-full bg-amber-500 text-black py-3 rounded-xl font-bold hover:scale-105 transition">
+      أضف للسلة
+      </button>
+    </div>`;
+  });
+}
+
+// ================= CART =================
+function addToCart(item){
+  const exist=cart.find(i=>i.id===item.id);
+  if(exist){exist.qty++}
+  else{cart.push({...item,qty:1})}
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("cart-count").textContent=
+  cart.reduce((a,b)=>a+b.qty,0);
+}
+
+function toggleCart(){
+  document.getElementById("cart-modal").classList.toggle("hidden");
+  renderCart();
+}
+
+function renderCart(){
+  const container=document.getElementById("cart-items");
+  container.innerHTML="";
+  let total=0;
+  cart.forEach((item,index)=>{
+    let itemTotal=item.price*item.qty;
+    total+=itemTotal;
+    container.innerHTML+=`
+    <div class="flex justify-between items-center mb-4">
+      <div>
+        ${item.name}
+        <div class="flex items-center gap-2 mt-2">
+          <button onclick="changeQty(${index},-1)" class="bg-red-600 px-2 rounded">-</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${index},1)" class="bg-green-600 px-2 rounded">+</button>
+        </div>
+      </div>
+      <div>${itemTotal} ج</div>
+    </div>`;
+  });
+  document.getElementById("cart-total").textContent=total+" ج";
+}
+
+function changeQty(index,delta){
+  cart[index].qty+=delta;
+  if(cart[index].qty<=0)cart.splice(index,1);
+  updateCart();
+  renderCart();
+}
+
+function checkout(){
+  const name=document.getElementById("cust-name").value.trim();
+  const phone=document.getElementById("cust-phone").value.trim();
+  const address=document.getElementById("cust-address").value.trim();
+
+  if(!name||!phone||!address){
+    alert("من فضلك املأ جميع البيانات");
+    return;
+  }
+
+  let msg="طلب جديد من مطعم الشمندورة:\n\n";
+  msg+=`الاسم: ${name}\nالرقم: ${phone}\nالعنوان: ${address}\n\n`;
+  cart.forEach(i=>{msg+=`${i.name} × ${i.qty}\n`});
+  msg+=`\nالإجمالي: ${document.getElementById("cart-total").textContent}`;
+
+  window.open(`https://wa.me/201011439841?text=${encodeURIComponent(msg)}`,"_blank");
+
+  cart=[];
+  updateCart();
+  toggleCart();
+}
+
+window.onload=renderMenu;
+</script>
+</body>
+</html>
